@@ -1,0 +1,383 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+    <title>Tanzania Cities | Discover Zanzibar, Dar es Salaam & More</title>
+    <meta name="description" content="Explore the charm of Tanzania's iconic cities: Zanzibar, Dar es Salaam, Arusha, Mwanza, and Dodoma. Discover culture, history, and breathtaking landscapes.">
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Segoe UI', Roboto, 'Helvetica Neue', sans-serif;
+            background: linear-gradient(145deg, #f9f5eb 0%, #f0ebe1 100%);
+            color: #1e2a2e;
+            line-height: 1.5;
+            scroll-behavior: smooth;
+        }
+
+        /* Header & Hero */
+        .hero {
+            background: linear-gradient(117deg, #0f2e2c, #1b4d3e);
+            color: white;
+            padding: 2rem 1.5rem 3rem;
+            text-align: center;
+            border-bottom-left-radius: 2rem;
+            border-bottom-right-radius: 2rem;
+            box-shadow: 0 12px 25px rgba(0,0,0,0.1);
+        }
+
+        .hero h1 {
+            font-size: 2.8rem;
+            font-weight: 700;
+            letter-spacing: -0.5px;
+            margin-bottom: 0.75rem;
+            text-shadow: 2px 2px 5px rgba(0,0,0,0.2);
+        }
+
+        .hero p {
+            font-size: 1.2rem;
+            max-width: 700px;
+            margin: 0 auto;
+            opacity: 0.9;
+            font-weight: 400;
+        }
+
+        .hero .tagline {
+            font-style: italic;
+            margin-top: 0.5rem;
+            font-size: 1rem;
+            border-top: 1px solid rgba(255,255,255,0.3);
+            display: inline-block;
+            padding-top: 0.6rem;
+        }
+
+        /* main container */
+        .container {
+            max-width: 1280px;
+            margin: 2rem auto 3rem;
+            padding: 0 1.5rem;
+        }
+
+        /* city grid */
+        .cities-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(320px, 1fr));
+            gap: 2rem;
+            margin-top: 1.5rem;
+        }
+
+        /* city card */
+        .city-card {
+            background: #ffffffdd;
+            backdrop-filter: blur(2px);
+            background: white;
+            border-radius: 2rem;
+            overflow: hidden;
+            box-shadow: 0 20px 35px -12px rgba(0, 0, 0, 0.15);
+            transition: all 0.3s ease;
+            display: flex;
+            flex-direction: column;
+            border: 1px solid rgba(210, 180, 140, 0.3);
+        }
+
+        .city-card:hover {
+            transform: translateY(-8px);
+            box-shadow: 0 28px 36px -16px rgba(0, 0, 0, 0.25);
+            border-color: #c9a87b;
+        }
+
+        .card-img {
+            height: 210px;
+            background-size: cover;
+            background-position: center 30%;
+            background-repeat: no-repeat;
+            transition: transform 0.4s ease;
+        }
+
+        .city-card:hover .card-img {
+            transform: scale(1.02);
+        }
+
+        .card-content {
+            padding: 1.5rem 1.5rem 1.8rem;
+            flex: 1;
+        }
+
+        .city-name {
+            font-size: 1.9rem;
+            font-weight: 700;
+            color: #1e4a3b;
+            border-left: 5px solid #e6b17e;
+            padding-left: 0.9rem;
+            margin-bottom: 0.75rem;
+            letter-spacing: -0.3px;
+        }
+
+        .english-name {
+            font-size: 0.9rem;
+            font-weight: 500;
+            color: #b85c1a;
+            background: #fff0e0;
+            display: inline-block;
+            padding: 0.2rem 0.8rem;
+            border-radius: 40px;
+            margin-bottom: 1rem;
+            letter-spacing: 0.3px;
+        }
+
+        .description {
+            color: #2c3e2f;
+            margin: 1rem 0 1rem;
+            font-size: 0.98rem;
+            line-height: 1.5;
+        }
+
+        .highlights {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 0.5rem;
+            margin: 1rem 0 1.2rem;
+        }
+
+        .highlight-tag {
+            background: #eef4ea;
+            color: #2c6e4f;
+            font-size: 0.75rem;
+            font-weight: 600;
+            padding: 0.3rem 0.9rem;
+            border-radius: 30px;
+            letter-spacing: 0.3px;
+        }
+
+        .fact {
+            font-size: 0.88rem;
+            background: #fef7e0;
+            padding: 0.7rem;
+            border-radius: 1rem;
+            border-left: 3px solid #e6b17e;
+            margin-top: 0.5rem;
+            color: #4a5b4c;
+        }
+
+        hr {
+            margin: 2rem 0 0.5rem;
+            border: none;
+            height: 2px;
+            background: linear-gradient(to right, #e6b17e, transparent);
+        }
+
+        footer {
+            text-align: center;
+            padding: 2rem 1rem;
+            background: #1e2a2a;
+            color: #ddccaa;
+            border-top-left-radius: 2rem;
+            border-top-right-radius: 2rem;
+            margin-top: 2rem;
+            font-size: 0.85rem;
+        }
+
+        footer a {
+            color: #f3bc7c;
+            text-decoration: none;
+        }
+
+        footer a:hover {
+            text-decoration: underline;
+        }
+
+        @media (max-width: 680px) {
+            .hero h1 {
+                font-size: 2rem;
+            }
+            .city-name {
+                font-size: 1.6rem;
+            }
+            .container {
+                padding: 0 1rem;
+            }
+        }
+
+        .btn-fun {
+            display: inline-block;
+            background: #f4e3cd;
+            color: #1e4a3b;
+            border-radius: 40px;
+            padding: 0.3rem 1rem;
+            font-size: 0.75rem;
+            font-weight: 600;
+            margin-top: 0.3rem;
+            transition: 0.2s;
+        }
+    </style>
+</head>
+<body>
+
+<header class="hero">
+    <h1>🏝️ Tanzania Unveiled</h1>
+    <p>From the spice-scented shores of Zanzibar to the bustling energy of Dar es Salaam — discover the soul of Tanzania's most iconic cities.</p>
+    <div class="tagline">🇹🇿 English introduction | Culture · Heritage · Wonders</div>
+</header>
+
+<main class="container">
+    <div class="cities-grid">
+        
+        <!-- ZANZIBAR CITY (Stone Town) -->
+        <div class="city-card">
+            <div class="card-img" style="background-image: url('https://placehold.co/600x400/2c5f4e/ffffff?text=Zanzibar+Stone+Town'); background-size: cover; background-position: center;">
+                <!-- fallback styled gradient, but actual design uses image placeholder - we embed real style background to represent, but we also add actual background image via inline? better to have a subtle gradient but users see text, we'll use an attractive placeholder but we also set a background color overlay? For demonstration I will add a real stock-like unsplash? Not needed - I'll use a nice CSS gradient + icon, but to keep it clean I'll embed base64 svg? Simpler: use a solid gradient with emoji overlay to represent beauty. But to look professional, we use placeholder images but they are generic. But I prefer a nice pattern -->
+            </div>
+            <!-- since actual images might break if network, i'll use a nice svg pattern fallback with text -->
+            <style>
+                .city-card:nth-child(1) .card-img {
+                    background-image: linear-gradient(125deg, #1f6d5c, #349e7d), url('data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHdpZHRoPSI4MCIgaGVpZ2h0PSI4MCIgdmlld0JveD0iMCAwIDQwIDQwIj48cGF0aCBmaWxsPSIjZmZkY2I1IiBkPSJNMjAgM2wxMCAxMC02IDcgMTAgMTAgMTAtMTAgLTYtNyAxMC0xMEwyMCAzek0xMCAxMEwwIDIwbDEwIDEwIDctNiA2IDcgMTAgMTAgMTAtMTAtMTAtMTAgNi03LTEwLTEwTDIwIDN6Ii8+PC9zdmc+');
+                    background-blend-mode: overlay;
+                    background-size: cover, auto;
+                }
+            </style>
+            <div class="card-content">
+                <div class="city-name">Zanzibar City</div>
+                <div class="english-name">✨ Stone Town · Zanzibar</div>
+                <div class="description">
+                    <strong>Zanzibar City</strong>, often referred to as <strong>Stone Town</strong>, is a mesmerizing fusion of Swahili, Arab, Persian, Indian, and European influences. 
+                    A UNESCO World Heritage site, its labyrinthine alleys whisper centuries of trade, sultans, and spices. The city embraces the Indian Ocean with turquoise waters and iconic carved doors.
+                </div>
+                <div class="highlights">
+                    <span class="highlight-tag">🌿 Spice Farms</span>
+                    <span class="highlight-tag">🏛️ House of Wonders</span>
+                    <span class="highlight-tag">🍛 Forodhani Gardens</span>
+                    <span class="highlight-tag">🐚 Prison Island</span>
+                </div>
+                <div class="fact">
+                    📖 <strong>Did you know?</strong> Zanzibar's name derives from Persian "Zang-bār" meaning "coast of blacks", and it was once the capital of the Omani Sultanate. It's also famous for the world's shortest war — the Anglo-Zanzibar War of 1896 lasting only 38 minutes!
+                </div>
+            </div>
+        </div>
+
+        <!-- DAR ES SALAAM -->
+        <div class="city-card">
+            <div class="card-img" style="background: linear-gradient(135deg, #267c65, #51a38b), url('data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHdpZHRoPSI4MCIgaGVpZ2h0PSI4MCIgdmlld0JveD0iMCAwIDQwIDQwIj48Y2lyY2xlIGN4PSIyMCIgY3k9IjIwIiByPSI4IiBmaWxsPSIjZmZkY2I1Ii8+PC9zdmc+'); background-blend-mode: soft-light; background-size: cover;"></div>
+            <div class="card-content">
+                <div class="city-name">Dar es Salaam</div>
+                <div class="english-name">🌊 Haven of Peace</div>
+                <div class="description">
+                    <strong>Dar es Salaam</strong> — meaning "Haven of Peace" in Arabic — is Tanzania's largest city and former capital. A dynamic port on the Swahili coast, it blends historic landmarks like the <strong>Askari Monument</strong> and <strong>St. Joseph's Cathedral</strong> with modern energy, lively markets (Kariakoo), and pristine nearby beaches like Kigamboni.
+                </div>
+                <div class="highlights">
+                    <span class="highlight-tag">🚢 Ferry to Zanzibar</span>
+                    <span class="highlight-tag">🏝️ Bongoyo Island</span>
+                    <span class="highlight-tag">🛍️ Mwenge Carvers Market</span>
+                    <span class="highlight-tag">🍽️ Tanzanian street food</span>
+                </div>
+                <div class="fact">
+                    🌟 <strong>Vibrant fact:</strong> Dar es Salaam grew from a fishing village named Mzizima. Today, it's the country's economic hub with over 6 million people, and the National Museum holds precious fossils of early human ancestors!
+                </div>
+            </div>
+        </div>
+
+        <!-- ARUSHA - Gateway to Safari -->
+        <div class="city-card">
+            <div class="card-img" style="background: linear-gradient(125deg, #4d7a5e, #74a57f), url('data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHdpZHRoPSI4MCIgaGVpZ2h0PSI4MCIgdmlld0JveD0iMCAwIDQwIDQwIj48cG9seWdvbiBwb2ludHM9IjIwLDggMzIsMjggOCwyOCIgZmlsbD0iI2ZmZWNjNCIvPjwvc3ZnPg=='); background-blend-mode: overlay;"></div>
+            <div class="card-content">
+                <div class="city-name">Arusha</div>
+                <div class="english-name">🏔️ Safari Capital</div>
+                <div class="description">
+                    Nestled beneath <strong>Mount Meru</strong>, <strong>Arusha</strong> is the undisputed gateway to Tanzania's northern safari circuit — including the Serengeti, Ngorongoro Crater, Lake Manyara, and Tarangire. The city breathes adventure and cultural diversity, hosting the famous <strong>Arusha National Park</strong> and vibrant Maasai markets.
+                </div>
+                <div class="highlights">
+                    <span class="highlight-tag">🦁 Serengeti start point</span>
+                    <span class="highlight-tag">🌋 Ngorongoro view</span>
+                    <span class="highlight-tag">☕ Shanga & coffee tours</span>
+                    <span class="highlight-tag">🎨 Cultural Heritage Centre</span>
+                </div>
+                <div class="fact">
+                    🗻 <strong>Climber's note:</strong> Arusha is also the main stop for those conquering <strong>Mount Kilimanjaro</strong> — the tallest peak in Africa. The city's nickname "A-Town" echoes its vibrant nightlife and welcoming spirit.
+                </div>
+            </div>
+        </div>
+
+        <!-- MWANZA - Rock City on Lake Victoria -->
+        <div class="city-card">
+            <div class="card-img" style="background: linear-gradient(135deg, #2c699a, #4687b0), url('data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHdpZHRoPSI4MCIgaGVpZ2h0PSI4MCIgdmlld0JveD0iMCAwIDQwIDQwIj48cmVjdCB3aWR0aD0iMTQiIGhlaWdodD0iMTQiIHg9IjEzIiB5PSIxMyIgZmlsbD0iI2ZmZWNjNCIvPjwvc3ZnPg=='); background-blend-mode: soft-light;"></div>
+            <div class="card-content">
+                <div class="city-name">Mwanza</div>
+                <div class="english-name">💎 Rock City</div>
+                <div class="description">
+                    Perched on the southern shores of <strong>Lake Victoria</strong> (Africa's largest lake), <strong>Mwanza</strong> is known for its dramatic granite boulders and thriving fishing industry. The city pulses with energy, featuring the bustling <strong>fish market</strong>, the Bismarck Rock, and nearby <strong>Saanane Island National Park</strong> — the only national park within a city.
+                </div>
+                <div class="highlights">
+                    <span class="highlight-tag">🎣 Lake Victoria sunsets</span>
+                    <span class="highlight-tag">⛰️ Bismarck Rocks</span>
+                    <span class="highlight-tag">🚤 Saanane NP</span>
+                    <span class="highlight-tag">🥘 Sukuma cuisine</span>
+                </div>
+                <div class="fact">
+                    🪨 <strong>Geology meets culture:</strong> The rock formations that gave Mwanza its nickname “Rock City” create a unique urban landscape. The city is also the economic heart of Tanzania's Lake Zone and a major transit route to Rwanda & Uganda.
+                </div>
+            </div>
+        </div>
+
+        <!-- DODOMA - Capital City -->
+        <div class="city-card">
+            <div class="card-img" style="background: linear-gradient(135deg, #b6843a, #d6a259), url('data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHdpZHRoPSI4MCIgaGVpZ2h0PSI4MCIgdmlld0JveD0iMCAwIDQwIDQwIj48cGF0aCBkPSJNMTAgMjBsMTAgMTAgMTAtMTAtMTAtMTB6IiBmaWxsPSIjZmZmMGNjIi8+PC9zdmc+'); background-blend-mode: overlay;"></div>
+            <div class="card-content">
+                <div class="city-name">Dodoma</div>
+                <div class="english-name">🏛️ The Heart of Tanzania</div>
+                <div class="description">
+                    Since 1974, <strong>Dodoma</strong> has been the official political capital of Tanzania. A planned city in the central region, it houses the National Assembly, State House, and foreign embassies. Dodoma is known for its wide boulevards, grape cultivation (winemaking region!), and the iconic <strong>Gaddafi Mosque</strong> and bustling central market.
+                </div>
+                <div class="highlights">
+                    <span class="highlight-tag">🍇 Tanzanian wine region</span>
+                    <span class="highlight-tag">🕌 Gaddafi Mosque</span>
+                    <span class="highlight-tag">🏛️ Parliament buildings</span>
+                    <span class="highlight-tag">🌾 Sunflower & grain hub</span>
+                </div>
+                <div class="fact">
+                    🍷 <strong>Cheers to Dodoma:</strong> The surrounding region produces surprisingly good wines from local vineyards — the "wine route" is a hidden gem for travelers. Plus, Dodoma's name originates from the Gogo word "Idodomya" meaning "it has sunk" referencing a local elephant legend.
+                </div>
+            </div>
+        </div>
+
+        <!-- TANGA - historic coastal gem (bonus) -->
+        <div class="city-card">
+            <div class="card-img" style="background: linear-gradient(125deg, #2e7a66, #57b594), url('data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHdpZHRoPSI4MCIgaGVpZ2h0PSI4MCIgdmlld0JveD0iMCAwIDQwIDQwIj48Y2lyY2xlIGN4PSIyMCIgY3k9IjIwIiByPSI2IiBmaWxsPSIjZmZkY2I1Ii8+PC9zdmc+'); background-blend-mode: luminosity;"></div>
+            <div class="card-content">
+                <div class="city-name">Tanga</div>
+                <div class="english-name">🌴 Coastal Serenity</div>
+                <div class="description">
+                    <strong>Tanga City</strong>, one of Tanzania's oldest ports, lies near the Kenyan border. It offers a relaxed atmosphere, colonial-era architecture (Urithi Tanga Museum), and lush <strong>Amboni Caves</strong>. Tanga is also the gateway to the stunning <strong>Pangani</strong> and pristine beaches that see far fewer crowds than the northern circuit.
+                </div>
+                <div class="highlights">
+                    <span class="highlight-tag">🕯️ Historic sisal trade</span>
+                    <span class="highlight-tag">⛰️ Usambara Mountains view</span>
+                    <span class="highlight-tag">🦇 Amboni Caves</span>
+                    <span class="highlight-tag">🐢 Toten Island</span>
+                </div>
+                <div class="fact">
+                    🌊 <strong>Hidden treasure:</strong> Tanga's coastline hosts the <strong>East African Mangrove Forests</strong>, important for biodiversity. The city was also the site of one of the first major battles of WWI in East Africa — a fascinating historical layer.
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <hr />
+    <div style="display: flex; justify-content: center; gap: 1rem; flex-wrap: wrap; margin: 1rem 0 0.5rem;">
+        <span class="btn-fun">🇹🇿 "Hakuna Matata" — no worries spirit</span>
+        <span class="btn-fun">🐘 6 cities, infinite stories</span>
+        <span class="btn-fun">🌍 Tanzania awaits you</span>
+    </div>
+</main>
+
+<footer>
+    <p>✨ Discover the rhythm of Tanzania — from the spice islands of Zanzibar to the bustling port of Dar es Salaam, and beyond. ✨</p>
+    <p style="margin-top: 0.6rem;">🌍 <strong>English introduction</strong> to Tanzania's finest cities | Cultural travel inspiration &copy; 2025</p>
+    <p style="margin-top: 0.4rem; font-size: 0.7rem;">📍 Zanzibar · Dar es Salaam · Arusha · Mwanza · Dodoma · Tanga — each city tells a unique Swahili story.</p>
+</footer>
+
+</body>
+</html>
